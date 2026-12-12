@@ -21,5 +21,5 @@ Split build: the Fabric lines are `fabric/*` (Loom); the 1.21.1 NeoForge line is
 - Java 21, Mojang mappings with Parchment.
 - Datagen: `runDatagen`. Output: `src/main/generated/resources`, never hand-edited. Pinned to this mod with `modId = mod_id`.
 - No game tests yet. Writing the first one for whatever is ported next is the highest-value test available (`verification.md`).
-- No `publishMods` on this line: add the block before publishing it through the plugin (`publishing.md`).
+- Publishes the `remapJar` with `publishMods` to Modrinth and CurseForge, tagged Fabric and 1.21, 1.21.1, with the `-PpublishDryRun` flag (`publishing.md`). Releases up to 1.2.0 were uploaded by hand.
 - GitHub Actions: `build.yml`.
