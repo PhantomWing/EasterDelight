@@ -1,3 +1,9 @@
+# 1.3.2
+
+### Fixes
+- Fixed Mod Menu showing no icon for Easter's Delight
+
+
 # 1.3.1
 ### Fixes
 - Fixed the Egg Bunny villager name showing as raw text instead of its translation
