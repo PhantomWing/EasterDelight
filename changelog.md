@@ -1,3 +1,9 @@
+# 1.2.1
+
+### Fixes
+- Fixed Mod Menu showing no icon for Easter's Delight
+
+
 # 1.2.0
 ### Additions
 - Added Russian translations (thank you CreaterIDK634!)
