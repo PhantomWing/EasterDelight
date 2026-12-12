@@ -1,3 +1,9 @@
+# 1.1.1
+
+### Fixes
+- Fixed Mod Menu showing no icon for Easter's Delight
+
+
 # 1.1.0
 ### Additions
 - Dyed eggs are now placeable!
