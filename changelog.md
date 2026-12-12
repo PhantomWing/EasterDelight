@@ -3,6 +3,7 @@
 ### Fixes
 - Fixed Baked Cod Stew and Noodle Soup not accepting boiled eggs, as their Farmer's Delight recipe overrides weren't loading
 - An Egg Pattern without a pattern now shows the stripes pattern instead of the missing texture
+- Fixed Mod Menu showing no icon for Easter's Delight
 
 
 # 1.3.0
