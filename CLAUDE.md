@@ -22,6 +22,8 @@ Split build: the Fabric lines are `fabric/*` (Loom); the 1.21.1 NeoForge line is
 - Java 17, Mojang mappings with Parchment.
 - Datagen: `runData`. Output: `src/generated/resources`, never hand-edited.
 - No game tests yet. Writing the first one for whatever is ported next is the highest-value test available (`verification.md`).
-- No `publishMods` on this line: add the block before publishing it through the plugin (`publishing.md`).
+- Publishes with `publishMods` to Modrinth and CurseForge, tagged Forge and NeoForge (NeoForge's 1.20.1 runs Forge
+  jars) and 1.20.1, with the `-PpublishDryRun` flag (`publishing.md`). The upload tasks depend on `reobfJar`, which
+  reobfuscates the jar in place. The plugin needs Gradle 8.9. Releases up to 1.2.0 were uploaded by hand.
 - GitHub Actions: `build.yml`.
 - Hand-authored access transformer: `src/main/resources/META-INF/accesstransformer.cfg`. A first suspect when a port fails to load.
