@@ -12,7 +12,7 @@
     "sources": "https://github.com/PhantomWing/EastersDelight"
   },
   "license": "CC0-1.0",
-  "icon": "logo.png",
+  "icon": "assets/eastersdelight/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
