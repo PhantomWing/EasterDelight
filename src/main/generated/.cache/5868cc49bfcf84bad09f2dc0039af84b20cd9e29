@@ -1,4 +1,4 @@
-// 1.21.7	-999999999-01-01T00:00:00	Easter's Delight/Model Definitions
+// 1.21.8	-999999999-01-01T00:00:00	Easter's Delight/Model Definitions
 ce751d11e018e3bc8cfeb8479e67ea66270ff5e1 assets/eastersdelight/blockstates/dyed_egg.json
 9a04a81c5aff2e91aa6b6a145c0f5d0e611d6505 assets/eastersdelight/blockstates/egg_painter.json
 02a823c34fd6b90fa422ecb3e13d2e63e17a1e48 assets/eastersdelight/items/boiled_egg.json
@@ -6,7 +6,7 @@ ce751d11e018e3bc8cfeb8479e67ea66270ff5e1 assets/eastersdelight/blockstates/dyed_
 ba279846120abb0e4934a50fc3bef640fda185da assets/eastersdelight/items/chocolate_egg.json
 d3c8bc385b63817ffe991c0113353741c28278e7 assets/eastersdelight/items/dyed_egg.json
 5d11c973208c64e992978b609438e1df2d59ba43 assets/eastersdelight/items/egg_painter.json
-c8cb98da738ff1ee7f3d9da00bb2f9bcbff9b48a assets/eastersdelight/items/egg_pattern.json
+ecac82f68a072b4df3ab22244a0c4914c236ee5f assets/eastersdelight/items/egg_pattern.json
 3be22ffb2ca3ad778f78798aed7fe37f166d3777 assets/eastersdelight/items/egg_slice.json
 2b6faedf211d70dcbec5e5248ee25de94b257401 assets/eastersdelight/models/block/dyed_egg_blocks.json
 febc0ba11fdee86de8d1b9af5ecef69cd9efd6f9 assets/eastersdelight/models/block/dyed_egg_creeper.json
@@ -692,7 +692,6 @@ fd85b9eda141817a99dcd61d6bd8d47b1e054845 assets/eastersdelight/models/item/dippe
 a4c45974aa5ae22506554ff967a6fefdcb93b35b assets/eastersdelight/models/item/dots_egg_pattern.json
 720471c7a5adf730ef828e6a3fe8433a01874bae assets/eastersdelight/models/item/dyed_egg.json
 75f56170047b5fe016f44d2c69b616babd6737aa assets/eastersdelight/models/item/egg_painter.json
-0688fb52cd125f1fe48238de73b74500f076d7ae assets/eastersdelight/models/item/egg_pattern.json
 c070012163e3f9a3edd4efeae5b42f411193dc0f assets/eastersdelight/models/item/egg_slice.json
 26d3e091196dd45ee99c9f33fb52d631d82ddcd3 assets/eastersdelight/models/item/gray_dyed_egg.json
 2cc83e1c5765d596ee0387ea29e59cb2186db7de assets/eastersdelight/models/item/gray_dyed_egg_blocks_black.json
