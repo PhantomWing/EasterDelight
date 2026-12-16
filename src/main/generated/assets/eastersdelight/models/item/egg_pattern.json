@@ -69,6 +69,6 @@
     }
   ],
   "textures": {
-    "layer0": "eastersdelight:item/egg_pattern"
+    "layer0": "eastersdelight:item/egg_pattern_stripes"
   }
 }

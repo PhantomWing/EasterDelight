@@ -39,7 +39,10 @@ public class ModItemModelProvider {
         }
 
         // Add a model for the base egg_pattern item, containing all the overrides with their predicates.
-        ModelTemplates.FLAT_ITEM.create(ItemUtils.getItemResourceLocation(item), TextureMapping.layer0(item), g.output,
+        // There is no plain egg_pattern texture, so an Egg Pattern without a pattern shows the stripes one
+        // rather than the missing texture.
+        ModelTemplates.FLAT_ITEM.create(ItemUtils.getItemResourceLocation(item),
+                TextureMapping.layer0(ItemUtils.getItemResourceLocationWithSuffix(item, EggPattern.STRIPES.getName())), g.output,
                 (resLoc, map) -> {
                     JsonObject jsonObject = ModelTemplates.FLAT_ITEM.createBaseTemplate(resLoc, map);
                     JsonArray overridesArray = new JsonArray();
