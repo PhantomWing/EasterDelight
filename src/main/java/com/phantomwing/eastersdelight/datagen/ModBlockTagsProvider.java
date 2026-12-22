@@ -31,6 +31,15 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
     private void addMinecraftTags() {
         blockTag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.EGG_PAINTER);
+
+        // From 26.3 rain, snow and lightning stop only at the blocks in this tag, not at any solid one. The Egg
+        // Painter and the placed eggs are forced solid, as vanilla's turtle eggs are, and go in as theirs do.
+        blockTag(BlockTags.BLOCKS_MOTION_NO_LEAVES)
+                .add(ModBlocks.EGG_PAINTER,
+                        ModBlocks.DYED_EGG,
+                        ModBlocks.BOILED_EGG,
+                        ModBlocks.BOILED_BROWN_EGG,
+                        ModBlocks.BOILED_BLUE_EGG);
     }
 
     private void addCommonTags() {

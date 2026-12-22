@@ -2,6 +2,7 @@
 
 ### Fixes
 - Fixed Mod Menu showing no icon for Easter's Delight
+- Fixed rain, snow and lightning falling through the Egg Painter and placed eggs
 
 
 # 1.3.1
