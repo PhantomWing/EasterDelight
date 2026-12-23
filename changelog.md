@@ -2,6 +2,7 @@
 
 ### Fixes
 - Fixed the required Farmer's Delight version (1.3 or newer)
+- Fixed the game taking minutes longer to load with Dye Depot installed
 
 
 # 1.2.0

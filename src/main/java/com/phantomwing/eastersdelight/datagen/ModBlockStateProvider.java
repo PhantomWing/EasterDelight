@@ -58,8 +58,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
             this.models().withExistingParent(modelName, parentModel).texture("pattern", modelLocation).renderType("cutout");
         }
 
+        // The colors are tints, not models. Listed per color, Minecraft checks 22,528 variants against every state,
+        // and a mod that adds dye colors makes the game load for minutes.
         getVariantBuilder(block)
-                .forAllStates(state -> {
+                .forAllStatesExcept(state -> {
                             boolean patterned = state.getValue(DyedEggBlock.PATTERNED);
                             EggPattern pattern = state.getValue(DyedEggBlock.EGG_PATTERN);
 
@@ -67,7 +69,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
                                     .modelFile(existingModel(blockName(block) + (patterned ? ("_" + pattern.getName()) : "")))
                                     .rotationY(((int) state.getValue(EggPainterBlock.FACING).toYRot() + DEFAULT_ANGLE_OFFSET) % 360)
                                     .build();
-                        }
+                        },
+                        DyedEggBlock.BASE_COLOR, DyedEggBlock.PATTERN_COLOR
                 );
     }
 }
