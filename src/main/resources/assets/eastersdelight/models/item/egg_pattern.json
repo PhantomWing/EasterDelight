@@ -1,5 +1,8 @@
 {
   "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eastersdelight:item/egg_pattern_stripes"
+  },
   "overrides": [
     {
       "model": "eastersdelight:item/stripes_egg_pattern",
