@@ -18,6 +18,9 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.EnumSet;
+import java.util.Set;
+
 public class ModItemGroups {
     public static final CreativeModeTab MOD_TAB =
             Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath(EastersDelight.MOD_ID, "item_group"),
@@ -42,6 +45,9 @@ public class ModItemGroups {
                     })
                     .build());
 
+    // The dyes the game has itself, before any that a dye mod adds.
+    private static final Set<DyeColor> VANILLA_DYES = EnumSet.range(DyeColor.WHITE, DyeColor.BLACK);
+
     private static ItemStack getIconItem() {
         ItemStack iconItemStack = new ItemStack(ModItems.DYED_EGG);
         iconItemStack.set(DataComponents.BASE_COLOR, DyeColor.LIME);
@@ -58,7 +64,12 @@ public class ModItemGroups {
             baseStack.set(DataComponents.BASE_COLOR, baseColor);
             output.accept(baseStack);
 
-            for (DyeColor patternColor : DyeColor.values()) {
+            // A dye mod's colors are listed without patterns: sixteen more would make 10,944 eggs of 2,656.
+            if (!VANILLA_DYES.contains(baseColor)) {
+                continue;
+            }
+
+            for (DyeColor patternColor : VANILLA_DYES) {
                 if (baseColor == patternColor) {
                     continue;
                 }

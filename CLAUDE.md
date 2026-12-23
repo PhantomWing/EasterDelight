@@ -20,6 +20,7 @@ Split build: the Fabric lines are `fabric/*` (Loom); the 1.21.1 NeoForge line is
 
 - Java 21, Mojang mappings with Parchment.
 - Datagen: `runDatagen`. Output: `src/main/generated/resources`, never hand-edited. Pinned to this mod with `modId = mod_id`.
-- No game tests yet. Writing the first one for whatever is ported next is the highest-value test available (`verification.md`).
+- The Dyed Egg item's dyes are tints too (`DyedEggTints`), in 13 models rather than one per combination: the blocks atlas splits the egg and each pattern into light and dark greys (`color_palettes/light.png`, `dark.png`), and each is tinted from the middle shades of the dye's palette in `color_palettes`. A color a dye mod adds has no palette and gets tints worked out from the dye; a `<color>.png` there would set them by hand. Dyes and patterns are saved by name, so never rename one.
+- No game tests yet, one scenario (`scenarios`). Writing the first one for whatever is ported next is the highest-value test available (`verification.md`).
 - Publishes the `remapJar` with `publishMods` to Modrinth and CurseForge, tagged Fabric and 1.21, 1.21.1, with the `-PpublishDryRun` flag (`publishing.md`). Releases up to 1.2.0 were uploaded by hand.
 - GitHub Actions: `build.yml`.

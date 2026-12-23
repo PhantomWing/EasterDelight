@@ -14,9 +14,9 @@ import net.minecraft.data.models.ItemModelGenerators;
 import net.minecraft.data.models.model.ModelTemplates;
 import net.minecraft.data.models.model.TextureMapping;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import org.jetbrains.annotations.Nullable;
 
 public class ModItemModelProvider {
     public static void registerModels(ItemModelGenerators g) {
@@ -79,44 +79,16 @@ public class ModItemModelProvider {
             return;
         }
 
-        // Add a model predicate for this base color texture variant.
+        ResourceLocation painted = ItemUtils.getItemResourceLocationWithSuffix(item, "painted");
+
+        // An egg nobody dyed. The dyes themselves are tints (DyedEggTints), not models: one per combination would be 2,657.
         ModelTemplates.FLAT_ITEM.create(ItemUtils.getItemResourceLocation(item), TextureMapping.layer0(item), g.output,
             (resLoc, map) -> {
                 JsonObject jsonObject = ModelTemplates.FLAT_ITEM.createBaseTemplate(resLoc, map);
                 JsonArray overridesArray = new JsonArray();
-
-                // Loop through all dye colors.
-                for (DyeColor baseColor : DyeColor.values()) {
-                    // First, add an override for the base color variant without any pattern.
-                    JsonObject basePredicateObject = new JsonObject();
-                    basePredicateObject.addProperty(ModItemProperties.BASE_COLOR.toString(), (float) baseColor.getId());
-
-                    JsonObject baseOverrideObject = new JsonObject();
-                    baseOverrideObject.addProperty("model", ItemUtils.getItemResourceLocationWithPrefix(item, baseColor.getName()).toString());
-                    baseOverrideObject.add("predicate", basePredicateObject);
-                    overridesArray.add(baseOverrideObject);
-
-                    // Loop through all other dye colors, which can be applied as a pattern.
-                    for (DyeColor patternColor : DyeColor.values()) {
-                        // If base and pattern color are the same, skip this iteration.
-                        if (baseColor == patternColor) {
-                            continue;
-                        }
-
-                        // Loop through all other dye colors, which can be applied as a pattern.
-                        for (EggPattern pattern : EggPattern.values()) {
-                            // Add an override for this combination of base color and pattern.
-                            JsonObject predicateObject = new JsonObject();
-                            predicateObject.addProperty(ModItemProperties.BASE_COLOR.toString(), (float) baseColor.getId());
-                            predicateObject.addProperty(ModItemProperties.PATTERN_COLOR.toString(), (float) patternColor.getId());
-                            predicateObject.addProperty(ModItemProperties.EGG_PATTERN.toString(), (float) pattern.getId());
-
-                            JsonObject overrideObject = new JsonObject();
-                            overrideObject.addProperty("model", ItemUtils.getItemResourceLocationWithPrefix(item, baseColor.getName()).toString() + "_" + pattern.getName() + "_" + patternColor.getName());
-                            overrideObject.add("predicate", predicateObject);
-                            overridesArray.add(overrideObject);
-                        }
-                    }
+                overridesArray.add(eggOverride(painted, null));
+                for (EggPattern pattern : EggPattern.values()) {
+                    overridesArray.add(eggOverride(painted.withSuffix("_" + pattern.getName()), pattern));
                 }
 
                 jsonObject.add("overrides", overridesArray);
@@ -124,32 +96,44 @@ public class ModItemModelProvider {
             }
         );
 
-        // For each override defined above, generate a separate item model that will be used as the override model.
-        for (DyeColor baseColor : DyeColor.values()) {
-            // First, generate an override for the base color variant without any pattern.
-            ResourceLocation baseItemLoc = ItemUtils.getItemResourceLocationWithPrefix(item, baseColor.getName());
-            ModelTemplates.FLAT_ITEM.create(baseItemLoc,
-                    TextureMapping.layer0(ItemUtils.getItemResourceLocationWithSuffix(item, baseColor.getName())), g.output);
+        // The egg in one dye, its light and its dark shades a layer each: the blocks atlas splits the texture in two.
+        ResourceLocation egg = ItemUtils.getItemResourceLocation(item);
+        JsonObject paintedTextures = new JsonObject();
+        paintedTextures.addProperty("particle", ItemUtils.getItemResourceLocation(ModItems.BOILED_EGG).toString());
+        paintedTextures.addProperty("layer0", egg.withSuffix("_light").toString());
+        paintedTextures.addProperty("layer1", egg.withSuffix("_dark").toString());
+        g.output.accept(painted, () -> model("minecraft:item/generated", paintedTextures));
 
-            // Loop through all other dye colors, which can be applied as a pattern.
-            for (DyeColor patternColor : DyeColor.values()) {
-                // If base and pattern color are the same, skip this iteration.
-                if (baseColor == patternColor) {
-                    continue;
-                }
-
-                // Loop through all other dye colors, which can be applied as a pattern.
-                for (EggPattern pattern : EggPattern.values()) {
-                    // First, generate an override for the base color variant without any pattern.
-                    ResourceLocation patternItemLoc = ItemUtils.getItemResourceLocation(baseColor.getName() + "_" + ItemUtils.getName(item) + "_" + pattern.getName() + "_" + patternColor.getName());
-                    ModelTemplates.TWO_LAYERED_ITEM.create(patternItemLoc,
-                            TextureMapping.layered(
-                                ItemUtils.getItemResourceLocationWithSuffix(item, baseColor.getName()),
-                                ResourceLocation.fromNamespaceAndPath(EastersDelight.MOD_ID, "dyed_egg/patterns/" + pattern.getName() + "_" + patternColor.getName())
-                            ), g.output);
-                }
-            }
+        // And with each pattern on it, in two layers more.
+        for (EggPattern pattern : EggPattern.values()) {
+            ResourceLocation patternTexture = ResourceLocation.fromNamespaceAndPath(EastersDelight.MOD_ID, "dyed_egg/patterns/" + pattern.getName());
+            JsonObject patternTextures = new JsonObject();
+            patternTextures.addProperty("layer2", patternTexture.withSuffix("_light").toString());
+            patternTextures.addProperty("layer3", patternTexture.withSuffix("_dark").toString());
+            g.output.accept(painted.withSuffix("_" + pattern.getName()), () -> model(painted.toString(), patternTextures));
         }
+    }
+
+    // Takes the model for an egg of any dye, with this pattern in any dye where there is one.
+    private static JsonObject eggOverride(ResourceLocation model, @Nullable EggPattern pattern) {
+        JsonObject predicateObject = new JsonObject();
+        predicateObject.addProperty(ModItemProperties.BASE_COLOR.toString(), 0f);
+        if (pattern != null) {
+            predicateObject.addProperty(ModItemProperties.PATTERN_COLOR.toString(), 0f);
+            predicateObject.addProperty(ModItemProperties.EGG_PATTERN.toString(), (float) pattern.getId());
+        }
+
+        JsonObject overrideObject = new JsonObject();
+        overrideObject.addProperty("model", model.toString());
+        overrideObject.add("predicate", predicateObject);
+        return overrideObject;
+    }
+
+    private static JsonObject model(String parent, JsonObject textures) {
+        JsonObject jsonObject = new JsonObject();
+        jsonObject.addProperty("parent", parent);
+        jsonObject.add("textures", textures);
+        return jsonObject;
     }
 
     // A simple item with a model generated from its sprite.
