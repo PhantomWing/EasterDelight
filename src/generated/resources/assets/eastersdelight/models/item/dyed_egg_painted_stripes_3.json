@@ -1,0 +1,7 @@
+{
+  "parent": "eastersdelight:item/dyed_egg_painted",
+  "textures": {
+    "layer2": "eastersdelight:dyed_egg/patterns/stripes_3_light",
+    "layer3": "eastersdelight:dyed_egg/patterns/stripes_3_dark"
+  }
+}

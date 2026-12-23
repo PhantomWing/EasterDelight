@@ -10,7 +10,6 @@ import com.phantomwing.eastersdelight.item.custom.EggPatternItem;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -77,64 +76,40 @@ public class ModItemModelProvider extends ItemModelProvider {
             return;
         }
 
-        // Generate the base item model.
+        // An egg nobody dyed. The dyes themselves are tints (DyedEggTints), not models: one per combination would be 2,657.
         simpleItem(item);
 
-        // Loop through all dye colors.
-        for (DyeColor baseColor : DyeColor.values()) {
-            String colorPrefix = baseColor.getName() + "_";
-            String colorSuffix = "_" + baseColor.getName();
-            ResourceLocation baseModel = getItemResourceLocationWithPrefix(item, colorPrefix);
-            ResourceLocation baseTexture = getItemResourceLocation(item, "", colorSuffix);
+        ResourceLocation egg = getItemResourceLocation(item);
+        ModelFile painted = getBuilder(getItemName(item) + "_painted")
+                .parent(new ModelFile.UncheckedModelFile("item/generated"))
+                .texture("particle", getItemResourceLocation(ModItems.BOILED_EGG))
+                .texture("layer0", shadesOf(egg, ModSpriteSourceProvider.LIGHT))
+                .texture("layer1", shadesOf(egg, ModSpriteSourceProvider.DARK));
+        getBuilder(getItemName(item)).override()
+                .model(painted)
+                .predicate(ModItemProperties.BASE_COLOR, 0)
+                .end();
 
-            // Generate an item model with just the base color (no pattern).
-            markAsGenerated(baseTexture);
-            getBuilder(colorPrefix + getItemName(item))
-                    .parent(new ModelFile.UncheckedModelFile("item/generated"))
-                    .texture("layer0", baseTexture);
-
-            // Add a model predicate for this base color texture variant.
-            this.withExistingParent(getItemName(item), baseModel())
-                    .override()
-                    .model(new ModelFile.UncheckedModelFile(baseModel))
-                    .predicate(ModItemProperties.BASE_COLOR, baseColor.getId())
+        for (EggPattern pattern : EggPattern.values()) {
+            ResourceLocation patternTexture = ModSpriteSourceProvider.getPatternTexture(pattern);
+            ModelFile patterned = getBuilder(getItemName(item) + "_painted_" + pattern.getName())
+                    .parent(painted)
+                    .texture("layer2", shadesOf(patternTexture, ModSpriteSourceProvider.LIGHT))
+                    .texture("layer3", shadesOf(patternTexture, ModSpriteSourceProvider.DARK));
+            getBuilder(getItemName(item)).override()
+                    .model(patterned)
+                    .predicate(ModItemProperties.BASE_COLOR, 0)
+                    .predicate(ModItemProperties.PATTERN_COLOR, 0)
+                    .predicate(ModItemProperties.EGG_PATTERN, pattern.getId())
                     .end();
-
-            // Loop through all other dye colors, which can be applied as a pattern.
-            for (DyeColor patternColor : DyeColor.values()) {
-                // If base and pattern color are the same, skip this iteration.
-                if (baseColor == patternColor) {
-                    continue;
-                }
-
-                // Loop through all other dye colors, which can be applied as a pattern.
-                for (EggPattern pattern : EggPattern.values()) {
-                    String patternName = pattern.getName();
-                    String patternColorSuffix = "_" + patternColor.getName();
-                    String patternSuffix = "_" + patternName + patternColorSuffix;
-                    ResourceLocation patternModel = getItemResourceLocation(item, colorPrefix, patternSuffix);
-                    ResourceLocation patternTexture = getPatternResourceLocation(patternName, patternColorSuffix);
-
-                    // This will avoid an IllegalArgumentException.
-                    existingFileHelper.trackGenerated(patternTexture, PackType.CLIENT_RESOURCES, ".png", "textures");
-
-                    // Generate an egg painted in the base color, with an additional pattern overlay
-                    getBuilder(colorPrefix + getItemName(item) + patternSuffix)
-                            .parent(new ModelFile.UncheckedModelFile("item/generated"))
-                            .texture("layer0", baseTexture)
-                            .texture("layer1", patternTexture);
-
-                    // Add a model predicate for this pattern texture variant.
-                    this.withExistingParent(getItemName(item), baseModel())
-                            .override()
-                            .model(new ModelFile.UncheckedModelFile(patternModel))
-                            .predicate(ModItemProperties.BASE_COLOR, baseColor.getId())
-                            .predicate(ModItemProperties.PATTERN_COLOR, patternColor.getId())
-                            .predicate(ModItemProperties.EGG_PATTERN, pattern.getId())
-                            .end();
-                }
-            }
         }
+    }
+
+    // The light or the dark shades of a texture, which the blocks atlas makes as the game loads.
+    private ResourceLocation shadesOf(ResourceLocation texture, String shades) {
+        ResourceLocation location = texture.withSuffix("_" + shades);
+        markAsGenerated(location);
+        return location;
     }
 
     private ResourceLocation baseModel() {
@@ -181,10 +156,6 @@ public class ModItemModelProvider extends ItemModelProvider {
 
     private ResourceLocation getItemResourceLocation(DeferredItem<Item> item, String prefix, String suffix) {
         return ResourceLocation.fromNamespaceAndPath(EastersDelight.MOD_ID, "item/" + prefix + getItemName(item) + suffix);
-    }
-
-    private ResourceLocation getPatternResourceLocation(String patternName, String suffix) {
-        return ResourceLocation.fromNamespaceAndPath(EastersDelight.MOD_ID, "dyed_egg/patterns/" + patternName + suffix);
     }
 
     private ResourceLocation getBlockResourceLocation(DeferredBlock<Block> item) {

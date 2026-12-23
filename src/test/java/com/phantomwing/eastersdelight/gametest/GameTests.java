@@ -13,6 +13,8 @@ import java.util.function.Consumer;
 public final class GameTests {
     public static final List<Test> ALL = List.of(
             test("dyed_egg_blockstate_lists_only_what_picks_a_model", DyedEggGameTest::blockstateListsOnlyWhatPicksAModel),
+            test("dyed_egg_item_model_lists_no_dyes", DyedEggGameTest::itemModelListsNoDyes),
+            test("saved_dyed_eggs_keep_their_design", DyedEggGameTest::savedDyedEggsKeepTheirDesign),
             test("a_broken_dyed_egg_keeps_its_design", DyedEggGameTest::aBrokenDyedEggKeepsItsDesign));
 
     private GameTests() {

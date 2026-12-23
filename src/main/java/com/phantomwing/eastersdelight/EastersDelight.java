@@ -2,6 +2,7 @@ package com.phantomwing.eastersdelight;
 
 import com.phantomwing.eastersdelight.block.ModBlocks;
 import com.phantomwing.eastersdelight.component.ModDataComponents;
+import com.phantomwing.eastersdelight.item.DyedEggTints;
 import com.phantomwing.eastersdelight.item.ModItemProperties;
 import com.phantomwing.eastersdelight.item.ModItems;
 import com.phantomwing.eastersdelight.recipe.ModRecipes;
@@ -10,6 +11,8 @@ import com.phantomwing.eastersdelight.screen.ModMenuTypes;
 import com.phantomwing.eastersdelight.ui.ModCreativeModTab;
 import com.phantomwing.eastersdelight.villager.ModVillagers;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
@@ -30,7 +33,7 @@ import net.neoforged.neoforge.event.server.ServerStartingEvent;
 @Mod(EastersDelight.MOD_ID)
 public class EastersDelight {
     public static final String MOD_ID = "eastersdelight";
-    private static final Logger LOGGER = LogUtils.getLogger();
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     public EastersDelight(IEventBus eventBus, ModContainer modContainer) {
         eventBus.addListener(this::commonSetup);
@@ -75,6 +78,16 @@ public class EastersDelight {
         @SubscribeEvent
         public static void registerMenuScreens(RegisterMenuScreensEvent event) {
             event.register(ModMenuTypes.EGG_PAINTER.get(), EggPainterScreen::new);
+        }
+
+        @SubscribeEvent
+        public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+            event.register(DyedEggTints::getColor, ModItems.DYED_EGG.get());
+        }
+
+        @SubscribeEvent
+        public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
+            event.registerReloadListener(new DyedEggTints());
         }
     }
 }
