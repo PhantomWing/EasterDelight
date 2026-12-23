@@ -64,6 +64,11 @@ public class ModItemModelProvider extends ItemModelProvider {
                     .predicate(ModItemProperties.EGG_PATTERN, pattern.getId())
                     .end();
         }
+
+        // There is no plain egg_pattern texture, so an Egg Pattern without a pattern shows the stripes one
+        // rather than nothing at all.
+        withExistingParent(getItemName(item), baseModel())
+                .texture("layer0", getItemResourceLocation(item, "", "_" + EggPattern.STRIPES.getName()));
     }
 
     private void easterEggItem(DeferredItem<Item> item) {

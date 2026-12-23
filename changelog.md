@@ -2,6 +2,7 @@
 
 ### Fixes
 - Fixed the game taking minutes longer to load with Dye Depot installed
+- An Egg Pattern without a pattern now shows the stripes pattern instead of nothing
 
 
 # 1.2.1
