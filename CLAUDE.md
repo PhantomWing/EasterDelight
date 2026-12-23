@@ -20,7 +20,8 @@ Split build: the Fabric lines are `fabric/*` (Loom); the 1.21.1 NeoForge line is
 
 - Java 21, Mojang mappings with Parchment.
 - Datagen: `runData`. Output: `src/generated/resources`, never hand-edited.
-- No game tests yet. Writing the first one for whatever is ported next is the highest-value test available (`verification.md`).
+- Game tests in `src/test`, run with `runGameTestServer`, laid out as Chopper's Delight's are: a body, an entry in `GameTests`, and whatever differs between versions in `TestCompat`.
+- The placed Dyed Egg's colors are block tints, so its blockstate leaves `base_color` and `pattern_color` out: listing them made the game load for minutes with Dye Depot (#8).
 - Publishes the `jar` with `publishMods` to Modrinth and CurseForge, tagged NeoForge and 1.21.1 alone (NeoForge 21.1 has no 1.21 build), with the `-PpublishDryRun` flag (`publishing.md`). Releases up to 1.2.1 were uploaded by hand, tagged 1.21 and 1.21.1. The configuration cache is off for it.
 - GitHub Actions: `build.yml`.
 - Hand-authored access transformer: `src/main/resources/META-INF/accesstransformer.cfg`. A first suspect when a port fails to load.
