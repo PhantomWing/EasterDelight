@@ -1,3 +1,9 @@
+# 1.2.2
+
+### Fixes
+- Fixed the game taking minutes longer to load with Dye Depot installed
+
+
 # 1.2.1
 ### Fixes
 - Fixed Egg Pattern tooltips missing translation keys
