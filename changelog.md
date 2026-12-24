@@ -1,5 +1,8 @@
 # 1.0.1
 
+### Additions
+- Added support for dye mods like Dye Depot and Delicate Dyes (Dyed Eggs in all their colors)
+
 ### Fixes
 - Fixed Mod Menu showing no icon for Easter's Delight
 - Fixed the mod not loading on Java 17
