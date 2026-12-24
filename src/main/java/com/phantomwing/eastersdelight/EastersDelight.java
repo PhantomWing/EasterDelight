@@ -2,6 +2,8 @@ package com.phantomwing.eastersdelight;
 
 import com.mojang.logging.LogUtils;
 import com.phantomwing.eastersdelight.block.ModBlocks;
+import com.phantomwing.eastersdelight.item.DyedEggCrumbs;
+import com.phantomwing.eastersdelight.item.DyedEggTints;
 import com.phantomwing.eastersdelight.item.ModItemProperties;
 import com.phantomwing.eastersdelight.item.ModItems;
 import com.phantomwing.eastersdelight.recipe.ModRecipes;
@@ -10,8 +12,12 @@ import com.phantomwing.eastersdelight.screen.ModMenuTypes;
 import com.phantomwing.eastersdelight.ui.ModCreativeModTab;
 import com.phantomwing.eastersdelight.villager.ModVillagers;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -27,7 +33,7 @@ import org.slf4j.Logger;
 @Mod(EastersDelight.MOD_ID)
 public class EastersDelight {
     public static final String MOD_ID = "eastersdelight";
-    private static final Logger LOGGER = LogUtils.getLogger();
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     public EastersDelight() {
         IEventBus eventBus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -67,6 +73,21 @@ public class EastersDelight {
         public static void onClientSetup(FMLClientSetupEvent event) {
             ModItemProperties.register();
             MenuScreens.register(ModMenuTypes.EGG_PAINTER.get(), EggPainterScreen::new);
+        }
+
+        @SubscribeEvent
+        public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+            event.register(DyedEggTints::getColor, ModItems.DYED_EGG.get());
+        }
+
+        @SubscribeEvent
+        public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
+            event.registerReloadListener(new DyedEggTints());
+        }
+
+        @SubscribeEvent
+        public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
+            event.registerSpecial(ParticleTypes.ITEM, new DyedEggCrumbs());
         }
     }
 

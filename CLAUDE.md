@@ -21,6 +21,7 @@ Split build: the Fabric lines are `fabric/*` (Loom); the 1.21.1 NeoForge line is
 - **Forge line (ForgeGradle) despite the `neoforge/` prefix.**
 - Java 17, Mojang mappings with Parchment.
 - Datagen: `runData`. Output: `src/generated/resources`, never hand-edited.
+- The Dyed Egg item's dyes are tints (`DyedEggTints`), in 13 models rather than one per combination: the blocks atlas splits the egg and each pattern into light and dark greys (`color_palettes/light.png`, `dark.png`), and each is tinted from the middle shades of the dye's palette in `color_palettes`. A color a dye mod adds has no palette and gets tints worked out from the dye; a `<color>.png` there would set them by hand. The crumbs of one being eaten take the tint through `DyedEggCrumbs`, since vanilla draws crumbs without tints. Dyes and patterns are saved by name, in the item's tag, so never rename one.
 - No game tests yet. Writing the first one for whatever is ported next is the highest-value test available (`verification.md`).
 - Publishes with `publishMods` to Modrinth and CurseForge, tagged Forge and NeoForge (NeoForge's 1.20.1 runs Forge
   jars) and 1.20.1, with the `-PpublishDryRun` flag (`publishing.md`). The upload tasks depend on `reobfJar`, which
