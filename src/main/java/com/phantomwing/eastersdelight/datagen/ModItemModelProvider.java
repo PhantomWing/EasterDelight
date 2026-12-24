@@ -99,7 +99,7 @@ public class ModItemModelProvider {
         // The egg in one dye, its light and its dark shades a layer each: the blocks atlas splits the texture in two.
         ResourceLocation egg = ItemUtils.getItemResourceLocation(item);
         JsonObject paintedTextures = new JsonObject();
-        paintedTextures.addProperty("particle", ItemUtils.getItemResourceLocation(ModItems.BOILED_EGG).toString());
+        paintedTextures.addProperty("particle", egg.toString());
         paintedTextures.addProperty("layer0", egg.withSuffix("_light").toString());
         paintedTextures.addProperty("layer1", egg.withSuffix("_dark").toString());
         g.output.accept(painted, () -> model("minecraft:item/generated", paintedTextures));
