@@ -1,5 +1,8 @@
 # 1.2.1
 
+### Additions
+- Added support for dye mods like Dye Depot and Delicate Dyes (Dyed Eggs in all their colors)
+
 ### Fixes
 - Fixed Mod Menu showing no icon for Easter's Delight
 - An Egg Pattern without a pattern now shows the stripes pattern instead of the missing texture
