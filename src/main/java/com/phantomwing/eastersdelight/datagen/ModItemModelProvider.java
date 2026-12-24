@@ -82,7 +82,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         ResourceLocation egg = getItemResourceLocation(item);
         ModelFile painted = getBuilder(getItemName(item) + "_painted")
                 .parent(new ModelFile.UncheckedModelFile("item/generated"))
-                .texture("particle", getItemResourceLocation(ModItems.BOILED_EGG))
+                .texture("particle", egg)
                 .texture("layer0", shadesOf(egg, ModSpriteSourceProvider.LIGHT))
                 .texture("layer1", shadesOf(egg, ModSpriteSourceProvider.DARK));
         getBuilder(getItemName(item)).override()

@@ -3,6 +3,6 @@
   "textures": {
     "layer0": "eastersdelight:item/dyed_egg_light",
     "layer1": "eastersdelight:item/dyed_egg_dark",
-    "particle": "eastersdelight:item/boiled_egg"
+    "particle": "eastersdelight:item/dyed_egg"
   }
 }

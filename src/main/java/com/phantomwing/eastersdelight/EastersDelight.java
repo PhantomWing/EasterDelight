@@ -2,6 +2,7 @@ package com.phantomwing.eastersdelight;
 
 import com.phantomwing.eastersdelight.block.ModBlocks;
 import com.phantomwing.eastersdelight.component.ModDataComponents;
+import com.phantomwing.eastersdelight.item.DyedEggCrumbs;
 import com.phantomwing.eastersdelight.item.DyedEggTints;
 import com.phantomwing.eastersdelight.item.ModItemProperties;
 import com.phantomwing.eastersdelight.item.ModItems;
@@ -10,10 +11,12 @@ import com.phantomwing.eastersdelight.screen.EggPainterScreen;
 import com.phantomwing.eastersdelight.screen.ModMenuTypes;
 import com.phantomwing.eastersdelight.ui.ModCreativeModTab;
 import com.phantomwing.eastersdelight.villager.ModVillagers;
+import net.minecraft.core.particles.ParticleTypes;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import org.slf4j.Logger;
@@ -88,6 +91,11 @@ public class EastersDelight {
         @SubscribeEvent
         public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
             event.registerReloadListener(new DyedEggTints());
+        }
+
+        @SubscribeEvent
+        public static void registerParticleProviders(RegisterParticleProvidersEvent event) {
+            event.registerSpecial(ParticleTypes.ITEM, new DyedEggCrumbs());
         }
     }
 }
