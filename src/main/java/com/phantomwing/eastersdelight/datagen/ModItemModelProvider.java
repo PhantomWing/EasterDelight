@@ -1,9 +1,11 @@
 package com.phantomwing.eastersdelight.datagen;
 
+import com.google.gson.JsonObject;
 import com.phantomwing.eastersdelight.EastersDelight;
 import com.phantomwing.eastersdelight.block.ModBlocks;
 import com.phantomwing.eastersdelight.component.EggPattern;
 import com.phantomwing.eastersdelight.component.ModDataComponents;
+import com.phantomwing.eastersdelight.item.DyedEggTints;
 import com.phantomwing.eastersdelight.item.custom.DyedEggItem;
 import com.phantomwing.eastersdelight.item.ModItems;
 import com.phantomwing.eastersdelight.item.custom.EggPatternItem;
@@ -18,7 +20,6 @@ import net.minecraft.client.renderer.item.properties.select.ComponentContents;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -74,55 +75,44 @@ public class ModItemModelProvider {
             return;
         }
 
-        List<SelectItemModel.SwitchCase<DyeColor>> baseCases = new ArrayList<>();
+        Identifier egg = ItemUtils.getItemIdentifier(item);
+        Identifier painted = ItemUtils.getItemIdentifierWithSuffix(item, "painted");
 
-        // For each override defined above, generate a separate item model that will be used as the override model.
-        for (DyeColor baseColor : DyeColor.values()) {
-            // First, generate an override for the base color variant without any pattern.
-            Identifier baseItemLoc = ItemUtils.getItemIdentifierWithPrefix(item, baseColor.getName());
-            ModelTemplates.FLAT_ITEM.create(baseItemLoc,
-                    TextureMapping.layer0(new Material(ItemUtils.getItemIdentifierWithSuffix(item, baseColor.getName()))), g.modelOutput);
+        // The egg in one dye, its light and its dark shades a layer each: the blocks atlas splits the texture in two.
+        // The dyes themselves are tints (DyedEggTints), not models: one per combination would be 2,657.
+        JsonObject paintedTextures = new JsonObject();
+        paintedTextures.addProperty("particle", egg.toString());
+        paintedTextures.addProperty("layer0", egg.withSuffix("_light").toString());
+        paintedTextures.addProperty("layer1", egg.withSuffix("_dark").toString());
+        g.modelOutput.accept(painted, () -> model("minecraft:item/generated", paintedTextures));
+        ItemModel.Unbaked paintedModel = ItemModelUtils.tintedModel(painted, new DyedEggTints.Source(0), new DyedEggTints.Source(1));
 
-            List<SelectItemModel.SwitchCase<DyeColor>> patternColorCases = new ArrayList<>();
-            ItemModel.Unbaked fallbackModel = ItemModelUtils.plainModel(baseItemLoc);
+        // And with each pattern on it, in two layers more.
+        List<SelectItemModel.SwitchCase<EggPattern>> patternCases = new ArrayList<>();
+        for (EggPattern pattern : EggPattern.values()) {
+            Identifier patterned = painted.withSuffix("_" + pattern.getName());
+            Identifier patternTexture = Identifier.fromNamespaceAndPath(EastersDelight.MOD_ID, "dyed_egg/patterns/" + pattern.getName());
+            JsonObject patternTextures = new JsonObject();
+            patternTextures.addProperty("layer2", patternTexture.withSuffix("_light").toString());
+            patternTextures.addProperty("layer3", patternTexture.withSuffix("_dark").toString());
+            g.modelOutput.accept(patterned, () -> model(painted.toString(), patternTextures));
 
-            // Loop through all other dye colors, which can be applied as a pattern.
-            for (DyeColor patternColor : DyeColor.values()) {
-                // If base and pattern color are the same, skip this iteration.
-                if (baseColor == patternColor) {
-                    continue;
-                }
-
-                List<SelectItemModel.SwitchCase<EggPattern>> eggPatternCases = new ArrayList<>();
-
-                // Loop through all other dye colors, which can be applied as a pattern.
-                for (EggPattern pattern : EggPattern.values()) {
-                    // First, generate an override for the base color variant without any pattern.
-                    Identifier patternItemLoc = ItemUtils.getItemIdentifier(baseColor.getName() + "_" + ItemUtils.getName(item) + "_" + pattern.getName() + "_" + patternColor.getName());
-                    ModelTemplates.TWO_LAYERED_ITEM.create(patternItemLoc,
-                            TextureMapping.layered(
-                                new Material(ItemUtils.getItemIdentifierWithSuffix(item, baseColor.getName())),
-                                new Material(Identifier.fromNamespaceAndPath(EastersDelight.MOD_ID, "dyed_egg/patterns/" + pattern.getName() + "_" + patternColor.getName()))
-                            ), g.modelOutput);
-
-                    // Add override for this pattern, which will be added to the base item.
-                    ItemModel.Unbaked model = ItemModelUtils.plainModel(patternItemLoc);
-                    eggPatternCases.add(ItemModelUtils.when(pattern, model));
-                }
-
-                // Add override for this pattern, which will be added to the base item.
-                ItemModel.Unbaked model = ItemModelUtils.select(new ComponentContents<>(ModDataComponents.EGG_PATTERN), fallbackModel, eggPatternCases);
-                patternColorCases.add(ItemModelUtils.when(patternColor, model));
-            }
-
-            // Add override for this pattern, which will be added to the base item.
-            ItemModel.Unbaked model = ItemModelUtils.select(new ComponentContents<>(ModDataComponents.PATTERN_COLOR), fallbackModel, patternColorCases);
-            baseCases.add(ItemModelUtils.when(baseColor, model));
+            patternCases.add(ItemModelUtils.when(pattern, ItemModelUtils.tintedModel(patterned,
+                    new DyedEggTints.Source(0), new DyedEggTints.Source(1), new DyedEggTints.Source(2), new DyedEggTints.Source(3))));
         }
 
-        // Add base item model with all cases.
-        ItemModel.Unbaked fallbackModel = ItemModelUtils.plainModel(g.createFlatItemModel(item, ModelTemplates.FLAT_ITEM));
-        g.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(DataComponents.BASE_COLOR), fallbackModel, baseCases));
+        // A pattern shows only in a dye, and an egg nobody dyed is drawn as it is.
+        ItemModel.Unbaked patternedModel = ItemModelUtils.select(new ComponentContents<>(ModDataComponents.EGG_PATTERN), paintedModel, patternCases);
+        g.itemModelOutput.accept(item, ItemModelUtils.conditional(ItemModelUtils.hasComponent(DataComponents.BASE_COLOR),
+                ItemModelUtils.conditional(ItemModelUtils.hasComponent(ModDataComponents.PATTERN_COLOR), patternedModel, paintedModel),
+                ItemModelUtils.plainModel(g.createFlatItemModel(item, ModelTemplates.FLAT_ITEM))));
+    }
+
+    private static JsonObject model(String parent, JsonObject textures) {
+        JsonObject jsonObject = new JsonObject();
+        jsonObject.addProperty("parent", parent);
+        jsonObject.add("textures", textures);
+        return jsonObject;
     }
 
     // A simple item with a model generated from its sprite.

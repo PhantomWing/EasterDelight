@@ -1,5 +1,8 @@
 # 1.3.2
 
+### Changes
+- Reduced the mod's file size by over 80%
+
 ### Fixes
 - Fixed Mod Menu showing no icon for Easter's Delight
 - Fixed rain, snow and lightning falling through the Egg Painter and placed eggs

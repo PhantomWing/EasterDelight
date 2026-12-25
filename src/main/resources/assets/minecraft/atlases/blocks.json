@@ -4,22 +4,8 @@
       "type": "minecraft:paletted_permutations",
       "palette_key": "eastersdelight:dyed_egg/color_key",
       "permutations": {
-        "black": "eastersdelight:dyed_egg/black",
-        "blue": "eastersdelight:dyed_egg/blue",
-        "brown": "eastersdelight:dyed_egg/brown",
-        "cyan": "eastersdelight:dyed_egg/cyan",
-        "gray": "eastersdelight:dyed_egg/gray",
-        "green": "eastersdelight:dyed_egg/green",
-        "light_blue": "eastersdelight:dyed_egg/light_blue",
-        "light_gray": "eastersdelight:dyed_egg/light_gray",
-        "lime": "eastersdelight:dyed_egg/lime",
-        "magenta": "eastersdelight:dyed_egg/magenta",
-        "orange": "eastersdelight:dyed_egg/orange",
-        "pink": "eastersdelight:dyed_egg/pink",
-        "purple": "eastersdelight:dyed_egg/purple",
-        "red": "eastersdelight:dyed_egg/red",
-        "white": "eastersdelight:dyed_egg/white",
-        "yellow": "eastersdelight:dyed_egg/yellow"
+        "light": "eastersdelight:dyed_egg/light",
+        "dark": "eastersdelight:dyed_egg/dark"
       },
       "textures": [
         "eastersdelight:item/dyed_egg",
