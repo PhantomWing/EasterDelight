@@ -1,0 +1,179 @@
+{
+  "name": "A painted egg keeps its dyes and pattern when placed and broken",
+  "gamemode": "survival",
+  "steps": [
+    {
+      "setblock": [
+        0,
+        0,
+        -2
+      ],
+      "block": "eastersdelight:egg_painter"
+    },
+    {
+      "command": "item replace entity @p hotbar.0 with eastersdelight:boiled_egg"
+    },
+    {
+      "command": "item replace entity @p hotbar.1 with minecraft:red_dye"
+    },
+    {
+      "command": "item replace entity @p hotbar.2 with eastersdelight:egg_pattern[eastersdelight:egg_pattern=\"heart\"]"
+    },
+    {
+      "command": "item replace entity @p hotbar.3 with minecraft:white_dye"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "use": [
+        0,
+        0,
+        -2
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "click": 32
+    },
+    {
+      "click": 0
+    },
+    {
+      "click": 33
+    },
+    {
+      "click": 1
+    },
+    {
+      "click": 34
+    },
+    {
+      "click": 2
+    },
+    {
+      "click": 35
+    },
+    {
+      "click": 3
+    },
+    {
+      "wait": 5
+    },
+    {
+      "hover": 4
+    },
+    {
+      "wait": 5
+    },
+    {
+      "screenshot": "painted"
+    },
+    {
+      "expect": "tooltip",
+      "line": "Red Dye"
+    },
+    {
+      "expect": "tooltip",
+      "line": "Heart (White Dye)"
+    },
+    {
+      "click": 4
+    },
+    {
+      "click": 32
+    },
+    {
+      "wait": 3
+    },
+    {
+      "close": true
+    },
+    {
+      "use": [
+        2,
+        -1,
+        -2
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "expect": "block",
+      "at": [
+        2,
+        0,
+        -2
+      ],
+      "is": "eastersdelight:dyed_egg",
+      "with": {
+        "base_color": "red",
+        "patterned": "true",
+        "egg_pattern": "heart",
+        "pattern_color": "white"
+      }
+    },
+    {
+      "look": [
+        2,
+        0,
+        -2
+      ]
+    },
+    {
+      "wait": 5
+    },
+    {
+      "screenshot": "placed"
+    },
+    {
+      "break": [
+        2,
+        0,
+        -2
+      ]
+    },
+    {
+      "move": [
+        2,
+        0,
+        -2
+      ]
+    },
+    {
+      "wait": 30
+    },
+    {
+      "expect": "holding",
+      "is": "eastersdelight:dyed_egg"
+    },
+    {
+      "inventory": true
+    },
+    {
+      "wait": 5
+    },
+    {
+      "hover": "eastersdelight:dyed_egg"
+    },
+    {
+      "wait": 3
+    },
+    {
+      "expect": "tooltip",
+      "line": "Red Dye"
+    },
+    {
+      "expect": "tooltip",
+      "line": "Heart (White Dye)"
+    },
+    {
+      "screenshot": "picked-up"
+    }
+  ]
+}
