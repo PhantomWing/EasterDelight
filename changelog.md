@@ -1,5 +1,8 @@
 # 1.1.1
 
+### Changes
+- Reduced the mod's file size by over 80%
+
 ### Fixes
 - Fixed Mod Menu showing no icon for Easter's Delight
 - An Egg Pattern without a pattern now shows the stripes pattern instead of the missing texture
