@@ -3,6 +3,9 @@
 ### Additions
 - Added support for dye mods like Dye Depot and Delicate Dyes (Dyed Eggs in all their colors)
 
+### Changes
+- Reduced the mod's file size by over 80%
+
 ### Fixes
 - Fixed the required Farmer's Delight version (1.3 or newer)
 - Fixed the game taking minutes longer to load with Dye Depot installed
