@@ -24,8 +24,11 @@ public class ModVillagers {
     public static final VillagerProfession EGG_BUNNY_PROFESSION = registerProfession("egg_bunny", EGG_BUNNY_POI_KEY);
 
     private static VillagerProfession registerProfession(String name, ResourceKey<PoiType> type) {
+        // The profession is handed its display name, so a literal would show the raw "egg_bunny" in every language.
+        Component displayName = Component.translatable("entity.minecraft.villager." + EastersDelight.MOD_ID + "." + name);
+
         return Registry.register(BuiltInRegistries.VILLAGER_PROFESSION, ResourceLocation.fromNamespaceAndPath(EastersDelight.MOD_ID, name),
-                new VillagerProfession(Component.literal(name), entry -> entry.is(type), entry -> entry.is(type),
+                new VillagerProfession(displayName, entry -> entry.is(type), entry -> entry.is(type),
                         ImmutableSet.of(), ImmutableSet.of(), SoundEvents.VILLAGER_WORK_CARTOGRAPHER));
     }
 

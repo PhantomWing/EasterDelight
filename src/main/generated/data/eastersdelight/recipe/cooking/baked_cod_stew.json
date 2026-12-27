@@ -8,7 +8,7 @@
   "ingredients": [
     "#c:foods/raw_cod",
     "#c:foods/potato",
-    "#eastersdelight:baked_cod_stew_ingredients",
+    "#c:foods/cooked_egg",
     "#c:crops/tomato"
   ],
   "recipe_book_tab": "meals",

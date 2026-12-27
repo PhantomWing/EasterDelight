@@ -73,6 +73,14 @@
       "screenshot": "painted"
     },
     {
+      "expect": "tooltip",
+      "line": "Red Dye"
+    },
+    {
+      "expect": "tooltip",
+      "line": "Heart (White Dye)"
+    },
+    {
       "click": 4
     },
     {
@@ -145,13 +153,6 @@
       "is": "eastersdelight:dyed_egg"
     },
     {
-      "command": "clear @p eastersdelight:dyed_egg[base_color=red,eastersdelight:egg_pattern=heart,eastersdelight:pattern_color=white] 0"
-    },
-    {
-      "expect": "chat",
-      "has": "Found 1 matching item"
-    },
-    {
       "inventory": true
     },
     {
@@ -162,6 +163,14 @@
     },
     {
       "wait": 3
+    },
+    {
+      "expect": "tooltip",
+      "line": "Red Dye"
+    },
+    {
+      "expect": "tooltip",
+      "line": "Heart (White Dye)"
     },
     {
       "screenshot": "picked-up"

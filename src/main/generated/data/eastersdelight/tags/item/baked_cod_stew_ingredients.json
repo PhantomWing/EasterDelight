@@ -1,9 +1,0 @@
-{
-  "values": [
-    {
-      "id": "#c:eggs",
-      "required": false
-    },
-    "#c:foods/cooked_egg"
-  ]
-}
