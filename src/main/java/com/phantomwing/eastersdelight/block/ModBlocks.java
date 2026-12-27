@@ -1,6 +1,7 @@
 package com.phantomwing.eastersdelight.block;
 
 import com.phantomwing.eastersdelight.EastersDelight;
+import com.phantomwing.eastersdelight.block.custom.BoiledEggBlock;
 import com.phantomwing.eastersdelight.block.custom.DyedEggBlock;
 import com.phantomwing.eastersdelight.block.custom.EggPainterBlock;
 import net.minecraft.world.level.block.Block;
@@ -21,7 +22,15 @@ public class ModBlocks {
             () -> new EggPainterBlock(Block.Properties.copy(Blocks.CRAFTING_TABLE).forceSolidOn().pushReaction(PushReaction.DESTROY).noOcclusion()));
 
     public static final RegistryObject<Block> DYED_EGG = BLOCKS.register("dyed_egg",
-            () -> new DyedEggBlock(Block.Properties.of().noOcclusion().forceSolidOn().strength(0.5F).mapColor(MapColor.SAND).sound(SoundType.METAL).pushReaction(PushReaction.DESTROY)));
+            () -> new DyedEggBlock(eggProperties()));
+    public static final RegistryObject<Block> BOILED_EGG = BLOCKS.register("boiled_egg",
+            () -> new BoiledEggBlock(eggProperties()));
+
+    /** Shared by every egg, so a placed boiled egg feels identical to a Dyed Egg to break and walk on. */
+    private static Block.Properties eggProperties() {
+        return Block.Properties.of().noOcclusion().forceSolidOn().strength(0.5F)
+                .mapColor(MapColor.SAND).sound(SoundType.METAL).pushReaction(PushReaction.DESTROY);
+    }
 
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);

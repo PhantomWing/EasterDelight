@@ -1,4 +1,5 @@
 {
+  "block.eastersdelight.boiled_egg": "Boiled Egg",
   "block.eastersdelight.egg_painter": "Egg Painter",
   "eastersdelight.configuration.enable_villager_trades": "Enable villager trades",
   "eastersdelight.configuration.enable_wandering_trader_trades": "Enable wandering trader trades",
@@ -30,5 +31,6 @@
   "item.eastersdelight.egg_slice": "Egg Slice",
   "itemGroup.eastersdelight": "Easter's Delight",
   "tag.item.eastersdelight.paintable_eggs": "Paintable Eggs",
-  "tag.item.eastersdelight.baked_cod_stew_ingredients": "Baked Cod Stew Ingredients"
+  "tag.item.eastersdelight.baked_cod_stew_ingredients": "Baked Cod Stew Ingredients",
+  "tag.item.eastersdelight.noodle_soup_ingredients": "Noodle Soup Ingredients"
 }

@@ -2,6 +2,7 @@ package com.phantomwing.eastersdelight.datagen;
 
 import com.phantomwing.eastersdelight.EastersDelight;
 import com.phantomwing.eastersdelight.block.ModBlocks;
+import com.phantomwing.eastersdelight.block.custom.BoiledEggBlock;
 import com.phantomwing.eastersdelight.block.custom.DyedEggBlock;
 import com.phantomwing.eastersdelight.block.custom.EggPainterBlock;
 import com.phantomwing.eastersdelight.component.EggPattern;
@@ -25,6 +26,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     protected void registerStatesAndModels() {
         eggPainterBlock(ModBlocks.EGG_PAINTER.get());
         dyedEggBlock(ModBlocks.DYED_EGG.get());
+        boiledEggBlock(ModBlocks.BOILED_EGG.get());
     }
 
     private String blockName(Block block) {
@@ -44,6 +46,16 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .forAllStates(state -> ConfiguredModel.builder()
                         .modelFile(existingModel(blockName(block)))
                         .rotationY(((int) state.getValue(EggPainterBlock.FACING).toYRot() + DEFAULT_ANGLE_OFFSET) % 360)
+                        .build()
+                );
+    }
+
+    // Only the way it faces, on the hand-made model of the same name.
+    private void boiledEggBlock(Block block) {
+        getVariantBuilder(block)
+                .forAllStates(state -> ConfiguredModel.builder()
+                        .modelFile(existingModel(blockName(block)))
+                        .rotationY(((int) state.getValue(BoiledEggBlock.FACING).toYRot() + DEFAULT_ANGLE_OFFSET) % 360)
                         .build()
                 );
     }

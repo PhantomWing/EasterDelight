@@ -1,14 +1,18 @@
-# 1.2.1
+# 1.4.0
 
 ### Additions
 - Added support for dye mods like Dye Depot and Delicate Dyes (Dyed Eggs in all their colors)
+- Boiled Egg is now placeable
+- Placed eggs now break when you walk on them, dropping 1-2 egg slices
+- When right-clicking a placed egg with a knife, it will cut the egg into slices
+- Added Russian translations (thank you CreaterIDK634!)
 
 ### Changes
+- Greatly improved loading times, especially with Dye Depot installed
 - Reduced the mod's file size by over 80%
 
 ### Fixes
 - Fixed the required Farmer's Delight version (1.3 or newer)
-- Fixed the game taking minutes longer to load with Dye Depot installed
 - An Egg Pattern without a pattern now shows the stripes pattern instead of nothing
 
 

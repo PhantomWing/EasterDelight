@@ -1,4 +1,5 @@
 {
+  "block.eastersdelight.boiled_egg": "Варене яйце",
   "block.eastersdelight.egg_painter": "Стіл для розпису яєць",
   "eastersdelight.configuration.enable_villager_trades": "Увімкнути торги з селянами",
   "eastersdelight.configuration.enable_wandering_trader_trades": "Увімкнути торги з мандрівним торговцем",
@@ -29,5 +30,6 @@
   "item.eastersdelight.egg_slice": "Яєчна скибка",
   "itemGroup.eastersdelight": "Easter's Delight",
   "tag.item.eastersdelight.paintable_eggs": "Яйця для розпису",
-  "tag.item.eastersdelight.baked_cod_stew_ingredients": "Інгредієнти для запеченої печені з тріски"
+  "tag.item.eastersdelight.baked_cod_stew_ingredients": "Інгредієнти для запеченої печені з тріски",
+  "tag.item.eastersdelight.noodle_soup_ingredients": "Інгредієнти для супу з локшиною"
 }
