@@ -30,5 +30,7 @@
   "item.eastersdelight.egg_slice": "Ломтик яйца",
   "itemGroup.eastersdelight": "Пасхальный Восторг",
   "tag.item.eastersdelight.paintable_eggs": "Окрашиваемые яйца",
-  "tag.item.eastersdelight.baked_cod_stew_ingredients": "Ингредиенты для запечённой тушеной трески"
+  "tag.item.eastersdelight.baked_cod_stew_ingredients": "Ингредиенты для запечённой тушеной трески",
+  "tag.item.eastersdelight.noodle_soup_ingredients": "Ингредиенты для лапшичного супа",
+  "tag.item.c.foods.potato": "Картофель"
 }
