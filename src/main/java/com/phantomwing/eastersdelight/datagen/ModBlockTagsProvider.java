@@ -36,7 +36,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     private void addCommonTags() {
         this.tag(CommonTags.MINEABLE_WITH_KNIFE)
-                .add(ModBlocks.DYED_EGG.get());
+                .add(ModBlocks.DYED_EGG.get(), ModBlocks.BOILED_EGG.get());
     }
 
     private void addCompatibilityTags() {

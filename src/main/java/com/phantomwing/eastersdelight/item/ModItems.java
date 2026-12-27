@@ -28,8 +28,8 @@ public class ModItems {
     public static final DeferredItem<Item> EGG_PAINTER = registerBlockWithTab(ModBlocks.EGG_PAINTER);
 
     // Eggs
-    public static final DeferredItem<Item> BOILED_EGG = registerWithTab("boiled_egg", () -> new Item(
-            baseItem().food(FoodValues.BOILED_EGG)));
+    public static final DeferredItem<Item> BOILED_EGG = registerWithTab("boiled_egg", () -> new ItemNameBlockItem(
+            ModBlocks.BOILED_EGG.get(), baseItem().food(FoodValues.BOILED_EGG)));
     public static final DeferredItem<Item> EGG_SLICE = registerWithTab("egg_slice", () -> new Item(
             baseItem().food(FoodValues.EGG_SLICE)));
 

@@ -25,6 +25,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         dropSelf(ModBlocks.EGG_PAINTER.get());
+        dropSelf(ModBlocks.BOILED_EGG.get());
 
         this.add(ModBlocks.DYED_EGG.get(), (block) -> LootTable.lootTable());
     }

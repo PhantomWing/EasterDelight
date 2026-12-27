@@ -73,6 +73,10 @@ public class ModRecipeProvider extends RecipeProvider {
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.BOILED_EGG), Ingredient.of(CommonTags.TOOLS_KNIFE), ModItems.EGG_SLICE, 2)
                 .addResult(Items.BONE_MEAL) // Eggshells can be used in the form of Bone Meal
                 .build(output, ModItems.EGG_SLICE.getId());
+
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(ModItems.DYED_EGG), Ingredient.of(CommonTags.TOOLS_KNIFE), ModItems.EGG_SLICE, 2)
+                .addResult(Items.BONE_MEAL)
+                .build(output, ModItems.EGG_SLICE.getId() + "_from_" + ModItems.DYED_EGG.getId().getPath());
     }
 
     private void buildCookingRecipes(@NotNull RecipeOutput output) {
