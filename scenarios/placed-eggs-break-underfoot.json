@@ -1,0 +1,322 @@
+{
+  "name": "Placed eggs break underfoot and drop slices",
+  "gamemode": "survival",
+  "steps": [
+    {
+      "command": "clear @p"
+    },
+    {
+      "move": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "setblock": [
+        0,
+        0,
+        0
+      ],
+      "block": "eastersdelight:boiled_egg"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "is": "minecraft:air"
+    },
+    {
+      "wait": 20
+    },
+    {
+      "expect": "inventory",
+      "has": "eastersdelight:egg_slice",
+      "count": 1
+    },
+    {
+      "command": "clear @p"
+    },
+    {
+      "move": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "setblock": [
+        0,
+        0,
+        0
+      ],
+      "block": "eastersdelight:dyed_egg"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "command": "execute at @p run tp @p ~ ~3 ~"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "is": "minecraft:air"
+    },
+    {
+      "wait": 20
+    },
+    {
+      "expect": "inventory",
+      "has": "eastersdelight:egg_slice",
+      "count": 1
+    }
+  ]
+}
