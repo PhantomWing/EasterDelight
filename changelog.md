@@ -1,4 +1,4 @@
-# 1.3.1
+# 1.4.0
 
 ### Changes
 - Reduced the mod's file size by over 80%
