@@ -11,6 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.level.block.Block;
 
 import java.util.LinkedHashSet;
@@ -23,8 +24,8 @@ public class ModItems {
     public static final Supplier<Item> EGG_PAINTER = registerBlockWithTab(ModBlocks.EGG_PAINTER);
 
     // Eggs
-    public static final Supplier<Item> BOILED_EGG = registerWithTab("boiled_egg", () -> new Item(
-            baseItem().food(FoodValues.BOILED_EGG)));
+    public static final Supplier<Item> BOILED_EGG = registerWithTab("boiled_egg", () -> new ItemNameBlockItem(
+            ModBlocks.BOILED_EGG, baseItem().food(FoodValues.BOILED_EGG)));
     public static final Supplier<Item> EGG_SLICE = registerWithTab("egg_slice", () -> new Item(
             baseItem().food(FoodValues.EGG_SLICE)));
 
@@ -40,7 +41,7 @@ public class ModItems {
 
     // Dyed eggs
     public static final Supplier<Item> DYED_EGG = registerWithTab("dyed_egg", () -> new DyedEggItem(
-            baseItem().food(FoodValues.BOILED_EGG)));
+            ModBlocks.DYED_EGG, baseItem().food(FoodValues.BOILED_EGG)));
 
 
     // Helper functions

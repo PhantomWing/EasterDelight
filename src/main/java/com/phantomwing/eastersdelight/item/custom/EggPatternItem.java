@@ -1,10 +1,10 @@
 package com.phantomwing.eastersdelight.item.custom;
 
 import com.phantomwing.eastersdelight.EastersDelight;
-import com.phantomwing.eastersdelight.component.EggPattern;
 import com.phantomwing.eastersdelight.utils.EggUtils;
+import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -20,13 +20,16 @@ public class EggPatternItem extends Item {
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag isAdvanced) {
-        EggPattern pattern = EggUtils.getPatternFromStack(stack);
+    public void appendHoverText(ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltipComponents, @NotNull TooltipFlag isAdvanced) {
+        CompoundTag tag = stack.getOrCreateTag();
+        String patternName = tag.getString(EggUtils.EGG_PATTERN);
 
-        if (pattern != null) {
-            MutableComponent patternTooltip = Component.translatable(EastersDelight.MOD_ID + ".tooltip.egg_pattern." + pattern.getName());
-
-            tooltipComponents.add(patternTooltip);
+        if (!patternName.isEmpty()) {
+            // Lang key path migrated from `eastersdelight.tooltip.egg_pattern.X` to the conventional
+            // `tooltip.eastersdelight.egg_pattern.X`. Gray styling applied here instead of via inline
+            // §7/§r in the translation values.
+            tooltipComponents.add(Component.translatable("tooltip." + EastersDelight.MOD_ID + ".egg_pattern." + patternName)
+                    .withStyle(ChatFormatting.GRAY));
         }
 
         super.appendHoverText(stack, level, tooltipComponents, isAdvanced);

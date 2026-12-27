@@ -1,6 +1,7 @@
 package com.phantomwing.eastersdelight.itemGroup;
 
 import com.phantomwing.eastersdelight.EastersDelight;
+import com.phantomwing.eastersdelight.EastersDelightConfig;
 import com.phantomwing.eastersdelight.component.EggPattern;
 import com.phantomwing.eastersdelight.utils.EggUtils;
 import com.phantomwing.eastersdelight.item.ModItems;
@@ -30,7 +31,9 @@ public class ModItemGroups {
                         ModItems.CREATIVE_TAB_ITEMS.forEach((item) -> {
                             if (item.get() instanceof DyedEggItem) {
                                 // Add one of each easter egg combination.
-                                registerEasterEggs(entries, item.get());
+                                if (EastersDelightConfig.shouldAddDyedEggsToCreativeMode()) {
+                                    registerEasterEggs(entries, item.get());
+                                }
                             } else if (item.get() instanceof EggPatternItem) {
                                 // Add one of each egg pattern
                                 registerEggPatterns(entries, item.get());

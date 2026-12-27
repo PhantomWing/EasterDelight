@@ -23,7 +23,7 @@ public class CommonTags {
     public static final TagKey<Item> FOODS_COOKED_EGG = commonItemTag("foods/cooked_egg");
     public static final TagKey<Item> FOODS_BOILED_EGG = commonItemTag("foods/boiled_egg");
 
-    public static final TagKey<Item> TOOLS_KNIFE = commonItemTag("tools/knife");
+    public static final TagKey<Item> TOOLS_KNIFE = commonItemTag("tools/knives");
 
     private static TagKey<Block> commonBlockTag(String path) {
         return TagKey.create(Registries.BLOCK, new ResourceLocation("c", path));

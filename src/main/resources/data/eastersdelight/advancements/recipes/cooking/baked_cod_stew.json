@@ -6,10 +6,8 @@
         "items": [
           {
             "items": [
-              "minecraft:cod",
-              "minecraft:potato",
-              "farmersdelight:tomato",
-              "minecraft:egg"
+              "eastersdelight:boiled_egg",
+              "eastersdelight:dyed_egg"
             ]
           }
         ]
@@ -18,20 +16,21 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "farmersdelight:baked_cod_stew"
+        "recipe": "eastersdelight:cooking/baked_cod_stew"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
-      "has_the_recipe",
-      "has_any_ingredient"
+      "has_any_ingredient",
+      "has_the_recipe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "farmersdelight:baked_cod_stew"
+      "eastersdelight:cooking/baked_cod_stew"
     ]
-  }
+  },
+  "sends_telemetry_event": true
 }

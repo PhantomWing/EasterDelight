@@ -1,9 +1,9 @@
 package com.phantomwing.eastersdelight;
 
+import com.phantomwing.eastersdelight.recipe.ModRecipes;
 import com.phantomwing.eastersdelight.block.ModBlocks;
 import com.phantomwing.eastersdelight.item.ModItems;
 import com.phantomwing.eastersdelight.screen.ModMenuTypes;
-import com.phantomwing.eastersdelight.itemGroup.ModItemGroups;
 import com.phantomwing.eastersdelight.villager.ModVillagerTrades;
 import com.phantomwing.eastersdelight.villager.ModVillagers;
 import com.phantomwing.eastersdelight.utils.ComposterHelper;
@@ -17,9 +17,13 @@ public class EastersDelight implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        // Register the config file.
+        EastersDelightConfig.register();
+
         // Items
         ModItems.registerModItems();
         ModBlocks.registerModBlocks();
+        ModRecipes.register();
 
         // UI
         ModMenuTypes.register();
