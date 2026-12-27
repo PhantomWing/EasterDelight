@@ -11,6 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 
@@ -27,8 +28,8 @@ public class ModItems {
     public static final Item EGG_PAINTER = registerBlockWithTab(ModBlocks.EGG_PAINTER);
 
     // Eggs
-    public static final Item BOILED_EGG = registerWithTab("boiled_egg", new Item(
-            baseItem().food(FoodValues.BOILED_EGG)));
+    public static final Item BOILED_EGG = registerWithTab("boiled_egg", new ItemNameBlockItem(
+            ModBlocks.BOILED_EGG, baseItem().food(FoodValues.BOILED_EGG)));
     public static final Item EGG_SLICE = registerWithTab("egg_slice", new Item(
             baseItem().food(FoodValues.EGG_SLICE)));
 

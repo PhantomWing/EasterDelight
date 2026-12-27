@@ -1,7 +1,11 @@
-# 1.2.1
+# 1.4.0
 
 ### Additions
 - Added support for dye mods like Dye Depot and Delicate Dyes (Dyed Eggs in all their colors)
+- Boiled Egg is now placeable
+- Placed eggs now break when you walk on them, dropping 1-2 egg slices
+- When right-clicking a placed egg with a knife, it will cut the egg into slices
+- Cut Dyed Egg into Egg Slice using the Cutting Board (just like Boiled Egg)
 
 ### Changes
 - Reduced the mod's file size by over 80%

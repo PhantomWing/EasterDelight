@@ -33,7 +33,7 @@ public class ModBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
 
     private void addCommonTags() {
         this.getOrCreateTagBuilder(CommonTags.MINEABLE_WITH_KNIFE)
-                .add(ModBlocks.DYED_EGG);
+                .add(ModBlocks.DYED_EGG, ModBlocks.BOILED_EGG);
     }
 
     private void addCompatibilityTags() {

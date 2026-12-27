@@ -2,6 +2,7 @@ package com.phantomwing.eastersdelight.datagen;
 
 import com.phantomwing.eastersdelight.EastersDelight;
 import com.phantomwing.eastersdelight.block.ModBlocks;
+import com.phantomwing.eastersdelight.block.custom.BoiledEggBlock;
 import com.phantomwing.eastersdelight.block.custom.DyedEggBlock;
 import com.phantomwing.eastersdelight.block.custom.EggPainterBlock;
 import com.phantomwing.eastersdelight.component.EggPattern;
@@ -24,11 +25,23 @@ public class ModBlockStateProvider {
     public static void registerStatesAndModels(BlockModelGenerators g) {
         eggPainter(g, ModBlocks.EGG_PAINTER);
         dyedEgg(g, ModBlocks.DYED_EGG);
+        boiledEgg(g, ModBlocks.BOILED_EGG);
     }
 
     private static void eggPainter(BlockModelGenerators g, Block block) {
         MultiVariantGenerator generator = MultiVariantGenerator.multiVariant(block)
                 .with(PropertyDispatch.property(EggPainterBlock.FACING)
+                        .generate((direction) -> Variant.variant()
+                                .with(VariantProperties.Y_ROT, dirToRot(direction))
+                                .with(VariantProperties.MODEL, resourceBlock(blockName(block))))
+                );
+        g.blockStateOutput.accept(generator);
+    }
+
+    // Only the way it faces, on the hand-made model of the same name.
+    private static void boiledEgg(BlockModelGenerators g, Block block) {
+        MultiVariantGenerator generator = MultiVariantGenerator.multiVariant(block)
+                .with(PropertyDispatch.property(BoiledEggBlock.FACING)
                         .generate((direction) -> Variant.variant()
                                 .with(VariantProperties.Y_ROT, dirToRot(direction))
                                 .with(VariantProperties.MODEL, resourceBlock(blockName(block))))
