@@ -1,0 +1,243 @@
+{
+  "name": "Boiled eggs cook into Farmer's Delight's soups",
+  "gamemode": "survival",
+  "steps": [
+    {
+      "setblock": [
+        0,
+        0,
+        -2
+      ],
+      "block": "minecraft:magma_block"
+    },
+    {
+      "setblock": [
+        0,
+        1,
+        -2
+      ],
+      "block": "farmersdelight:cooking_pot"
+    },
+    {
+      "command": "clear @p"
+    },
+    {
+      "command": "item replace entity @p hotbar.0 with minecraft:egg 1"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "use": [
+        0,
+        1,
+        -2
+      ],
+      "face": "north"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "click": 36,
+      "shift": true
+    },
+    {
+      "expect": "slot",
+      "slot": 8,
+      "is": "eastersdelight:boiled_egg",
+      "within": 320
+    },
+    {
+      "hover": [
+        10,
+        10
+      ]
+    },
+    {
+      "wait": 3
+    },
+    {
+      "screenshot": "boiled"
+    },
+    {
+      "click": 8,
+      "shift": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "close": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "command": "clear @p"
+    },
+    {
+      "command": "item replace entity @p hotbar.0 with minecraft:cod 1"
+    },
+    {
+      "command": "item replace entity @p hotbar.1 with minecraft:potato 1"
+    },
+    {
+      "command": "item replace entity @p hotbar.2 with eastersdelight:boiled_egg 1"
+    },
+    {
+      "command": "item replace entity @p hotbar.3 with farmersdelight:tomato 1"
+    },
+    {
+      "command": "item replace entity @p hotbar.4 with minecraft:bowl 1"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "use": [
+        0,
+        1,
+        -2
+      ],
+      "face": "north"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "click": 36,
+      "shift": true
+    },
+    {
+      "click": 37,
+      "shift": true
+    },
+    {
+      "click": 38,
+      "shift": true
+    },
+    {
+      "click": 39,
+      "shift": true
+    },
+    {
+      "click": 40,
+      "shift": true
+    },
+    {
+      "expect": "slot",
+      "slot": 8,
+      "is": "farmersdelight:baked_cod_stew",
+      "within": 320
+    },
+    {
+      "hover": [
+        10,
+        10
+      ]
+    },
+    {
+      "wait": 3
+    },
+    {
+      "screenshot": "cod-stew"
+    },
+    {
+      "click": 8,
+      "shift": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "close": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "command": "clear @p"
+    },
+    {
+      "command": "item replace entity @p hotbar.0 with farmersdelight:raw_pasta 1"
+    },
+    {
+      "command": "item replace entity @p hotbar.1 with eastersdelight:boiled_egg 1"
+    },
+    {
+      "command": "item replace entity @p hotbar.2 with minecraft:dried_kelp 1"
+    },
+    {
+      "command": "item replace entity @p hotbar.3 with minecraft:porkchop 1"
+    },
+    {
+      "command": "item replace entity @p hotbar.4 with minecraft:bowl 1"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "use": [
+        0,
+        1,
+        -2
+      ],
+      "face": "north"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "click": 36,
+      "shift": true
+    },
+    {
+      "click": 37,
+      "shift": true
+    },
+    {
+      "click": 38,
+      "shift": true
+    },
+    {
+      "click": 39,
+      "shift": true
+    },
+    {
+      "click": 40,
+      "shift": true
+    },
+    {
+      "expect": "slot",
+      "slot": 8,
+      "is": "farmersdelight:noodle_soup",
+      "within": 320
+    },
+    {
+      "hover": [
+        10,
+        10
+      ]
+    },
+    {
+      "wait": 3
+    },
+    {
+      "screenshot": "noodle-soup"
+    },
+    {
+      "click": 8,
+      "shift": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "close": true
+    },
+    {
+      "wait": 3
+    }
+  ]
+}
