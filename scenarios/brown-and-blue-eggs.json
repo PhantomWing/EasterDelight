@@ -1,0 +1,504 @@
+{
+  "name": "Brown and blue eggs boil, stand and cut in their own color",
+  "gamemode": "survival",
+  "steps": [
+    {
+      "setblock": [
+        0,
+        0,
+        -2
+      ],
+      "block": "minecraft:magma_block"
+    },
+    {
+      "setblock": [
+        0,
+        1,
+        -2
+      ],
+      "block": "farmersdelight:cooking_pot"
+    },
+    {
+      "move": [
+        0,
+        0,
+        -5
+      ]
+    },
+    {
+      "command": "clear @p"
+    },
+    {
+      "command": "item replace entity @p hotbar.0 with minecraft:brown_egg 1"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "use": [
+        0,
+        1,
+        -2
+      ],
+      "face": "north"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "click": 36,
+      "shift": true
+    },
+    {
+      "expect": "slot",
+      "slot": 8,
+      "is": "eastersdelight:boiled_brown_egg",
+      "within": 320
+    },
+    {
+      "hover": [
+        10,
+        10
+      ]
+    },
+    {
+      "wait": 3
+    },
+    {
+      "screenshot": "boiled-brown"
+    },
+    {
+      "click": 8,
+      "shift": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "close": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "fill": [
+        0,
+        0,
+        -2
+      ],
+      "to": [
+        0,
+        1,
+        -2
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "command": "clear @p"
+    },
+    {
+      "command": "item replace entity @p hotbar.0 with eastersdelight:boiled_brown_egg 1"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "move": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "look": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 5
+    },
+    {
+      "use": [
+        0,
+        -1,
+        0
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "is": "eastersdelight:boiled_brown_egg"
+    },
+    {
+      "look": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 5
+    },
+    {
+      "screenshot": "placed-brown"
+    },
+    {
+      "break": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "move": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 30
+    },
+    {
+      "expect": "inventory",
+      "has": "eastersdelight:boiled_brown_egg",
+      "count": 1
+    },
+    {
+      "move": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "look": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 5
+    },
+    {
+      "use": [
+        0,
+        -1,
+        0
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "hold": "farmersdelight:iron_knife"
+    },
+    {
+      "wait": 3
+    },
+    {
+      "use": [
+        0,
+        0,
+        0
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "move": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 30
+    },
+    {
+      "expect": "inventory",
+      "has": "eastersdelight:egg_slice",
+      "count": 2
+    },
+    {
+      "move": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "look": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 5
+    },
+    {
+      "setblock": [
+        0,
+        0,
+        -2
+      ],
+      "block": "minecraft:magma_block"
+    },
+    {
+      "setblock": [
+        0,
+        1,
+        -2
+      ],
+      "block": "farmersdelight:cooking_pot"
+    },
+    {
+      "move": [
+        0,
+        0,
+        -5
+      ]
+    },
+    {
+      "command": "clear @p"
+    },
+    {
+      "command": "item replace entity @p hotbar.0 with minecraft:blue_egg 1"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "use": [
+        0,
+        1,
+        -2
+      ],
+      "face": "north"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "click": 36,
+      "shift": true
+    },
+    {
+      "expect": "slot",
+      "slot": 8,
+      "is": "eastersdelight:boiled_blue_egg",
+      "within": 320
+    },
+    {
+      "hover": [
+        10,
+        10
+      ]
+    },
+    {
+      "wait": 3
+    },
+    {
+      "screenshot": "boiled-blue"
+    },
+    {
+      "click": 8,
+      "shift": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "close": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "fill": [
+        0,
+        0,
+        -2
+      ],
+      "to": [
+        0,
+        1,
+        -2
+      ],
+      "block": "minecraft:air"
+    },
+    {
+      "command": "clear @p"
+    },
+    {
+      "command": "item replace entity @p hotbar.0 with eastersdelight:boiled_blue_egg 1"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "move": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "look": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 5
+    },
+    {
+      "use": [
+        0,
+        -1,
+        0
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "is": "eastersdelight:boiled_blue_egg"
+    },
+    {
+      "look": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 5
+    },
+    {
+      "screenshot": "placed-blue"
+    },
+    {
+      "break": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "move": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 30
+    },
+    {
+      "expect": "inventory",
+      "has": "eastersdelight:boiled_blue_egg",
+      "count": 1
+    },
+    {
+      "move": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "look": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 5
+    },
+    {
+      "use": [
+        0,
+        -1,
+        0
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "hold": "farmersdelight:iron_knife"
+    },
+    {
+      "wait": 3
+    },
+    {
+      "use": [
+        0,
+        0,
+        0
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "move": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 30
+    },
+    {
+      "expect": "inventory",
+      "has": "eastersdelight:egg_slice",
+      "count": 2
+    },
+    {
+      "move": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "look": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 5
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import com.phantomwing.eastersdelight.tags.CompatibilityTags;
 import com.phantomwing.eastersdelight.tags.ModTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
@@ -27,15 +28,19 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
     }
 
     private void addModTags() {
-        this.valueLookupBuilder(ModTags.Items.PAINTABLE_EGGS).add(
+        // Whole boiled eggs, regardless of shell color. Recipes that want "a boiled egg" use this
+        // so the brown and blue variants are never second-class.
+        this.valueLookupBuilder(ModTags.Items.BOILED_EGGS).add(
             ModItems.BOILED_EGG,
-            ModItems.DYED_EGG
+            ModItems.BOILED_BROWN_EGG,
+            ModItems.BOILED_BLUE_EGG
         );
 
-        // Override for Baked Cod Stew (by default only contains Tags.Items.EGGS)
-        this.valueLookupBuilder(ModTags.Items.BAKED_COD_STEW_INGREDIENTS)
-            .addOptionalTag(CommonTags.EGGS)
-            .addTag(CommonTags.FOODS_COOKED_EGG);
+        // Painting discards the shell color (the result is a Dyed Egg tinted by the dye), so every
+        // boiled egg is equally paintable.
+        this.valueLookupBuilder(ModTags.Items.PAINTABLE_EGGS)
+            .addTag(ModTags.Items.BOILED_EGGS)
+            .add(ModItems.DYED_EGG);
     }
 
     private void addMinecraftTags() {
@@ -46,20 +51,21 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
 
     private void addCommonTags() {
         // Define boiled eggs
-        this.valueLookupBuilder(CommonTags.FOODS_BOILED_EGG).add(
-                ModItems.BOILED_EGG,
-                ModItems.DYED_EGG,
-                ModItems.EGG_SLICE
-        );
+        this.valueLookupBuilder(CommonTags.FOODS_BOILED_EGG)
+                .addTag(ModTags.Items.BOILED_EGGS)
+                .add(
+                        ModItems.DYED_EGG,
+                        ModItems.EGG_SLICE
+                );
 
         // Boiled eggs are always Cooked, but not all cooked eggs are boiled (Like Fried Egg)
         this.valueLookupBuilder(CommonTags.FOODS_COOKED_EGG)
                 .addTag(CommonTags.FOODS_BOILED_EGG);
 
-        // For compatibility, replace Items.POTATO with a tag (in some override recipes)
-        this.valueLookupBuilder(CommonTags.FOODS_POTATO).add(
-                Items.POTATO
-        );
+        // Potatoes as food, the crop included, as in Rustic Delight. Recipes take this one.
+        this.valueLookupBuilder(CommonTags.FOODS_POTATO)
+                .add(Items.POTATO)
+                .addOptionalTag(ConventionalItemTags.POTATO_CROPS);
 
         // Cookies
         this.valueLookupBuilder(CommonTags.FOODS_COOKIE).add(
