@@ -11,6 +11,7 @@
 - Reduced the mod's file size by over 80%
 
 ### Fixes
+- Fixed Baked Cod Stew and Noodle Soup not accepting boiled eggs
 - Fixed Mod Menu showing no icon for Easter's Delight
 - An Egg Pattern without a pattern now shows the stripes pattern instead of the missing texture
 

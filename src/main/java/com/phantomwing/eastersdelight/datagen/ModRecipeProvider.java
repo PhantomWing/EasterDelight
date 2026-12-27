@@ -1,5 +1,6 @@
 package com.phantomwing.eastersdelight.datagen;
 
+import com.phantomwing.eastersdelight.EastersDelight;
 import com.phantomwing.eastersdelight.item.ModItems;
 import com.phantomwing.eastersdelight.tags.CommonTags;
 import com.phantomwing.eastersdelight.tags.ModTags;
@@ -34,6 +35,7 @@ public class ModRecipeProvider extends RecipeProvider {
         buildCraftingRecipes(output);
         buildCuttingRecipes(output);
         buildCookingRecipes(output);
+        buildFarmersDelightRecipes(output);
         // FDR recipe overrides moved to ModFarmersDelightOverrideRecipeProvider, which is
         // attached to a built-in resource pack so its files take precedence over FDR's
         // (Fabric Loader's regular mod-pack alphabetical ordering would otherwise let FDR win).
@@ -90,4 +92,25 @@ public class ModRecipeProvider extends RecipeProvider {
         }
     }
 
+    private void buildFarmersDelightRecipes(RecipeOutput output) {
+        // Farmer's Delight's own recipes take raw eggs alone. These stand beside them for boiled ones: an override
+        // would lose, as its data loads after this mod's, and after a built-in pack's too in a new world.
+        CookingPotRecipeBuilder.cookingPotRecipe(vectorwing.farmersdelight.common.registry.ModItems.BAKED_COD_STEW.get(), 1, NORMAL_COOKING, MEDIUM_EXP, Items.BOWL)
+                .addIngredient(vectorwing.farmersdelight.common.tag.CommonTags.Items.FOODS_RAW_COD)
+                .addIngredient(CommonTags.FOODS_POTATO)
+                .addIngredient(CommonTags.FOODS_COOKED_EGG)
+                .addIngredient(vectorwing.farmersdelight.common.tag.CommonTags.Items.CROPS_TOMATO)
+                .unlockedByAnyIngredient(ModItems.BOILED_EGG, ModItems.DYED_EGG)
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .build(output, EastersDelight.MOD_ID + ":baked_cod_stew");
+
+        CookingPotRecipeBuilder.cookingPotRecipe(vectorwing.farmersdelight.common.registry.ModItems.NOODLE_SOUP.get(), 1, NORMAL_COOKING, MEDIUM_EXP, Items.BOWL)
+                .addIngredient(vectorwing.farmersdelight.common.tag.CommonTags.Items.FOODS_PASTA)
+                .addIngredient(CommonTags.FOODS_COOKED_EGG)
+                .addIngredient(Items.DRIED_KELP)
+                .addIngredient(vectorwing.farmersdelight.common.tag.CommonTags.Items.FOODS_RAW_PORK)
+                .unlockedByAnyIngredient(ModItems.BOILED_EGG, ModItems.DYED_EGG)
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .build(output, EastersDelight.MOD_ID + ":noodle_soup");
+    }
 }

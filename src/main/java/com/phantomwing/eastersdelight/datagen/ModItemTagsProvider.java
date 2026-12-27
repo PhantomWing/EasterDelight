@@ -6,7 +6,6 @@ import com.phantomwing.eastersdelight.tags.CompatibilityTags;
 import com.phantomwing.eastersdelight.tags.ModTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
@@ -32,17 +31,6 @@ public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
             ModItems.BOILED_EGG,
             ModItems.DYED_EGG
         );
-
-        // Override for Baked Cod Stew (by default only contains Tags.Items.EGGS)
-        getOrCreateTagBuilder(ModTags.Items.BAKED_COD_STEW_INGREDIENTS)
-            .addOptionalTag(ConventionalItemTags.EGGS)
-            .addTag(CommonTags.FOODS_COOKED_EGG);
-
-        // Override for Noodle Soup (FDR's recipe hardcodes c:eggs — mirror the cod stew set so
-        // boiled / dyed eggs also count as a valid noodle soup ingredient).
-        getOrCreateTagBuilder(ModTags.Items.NOODLE_SOUP_INGREDIENTS)
-            .addOptionalTag(ConventionalItemTags.EGGS)
-            .addTag(CommonTags.FOODS_COOKED_EGG);
     }
 
     private void addMinecraftTags() {

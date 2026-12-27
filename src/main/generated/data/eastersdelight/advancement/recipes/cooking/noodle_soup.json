@@ -6,9 +6,8 @@
         "items": [
           {
             "items": [
-              "farmersdelight:raw_pasta",
-              "minecraft:dried_kelp",
-              "minecraft:porkchop"
+              "eastersdelight:boiled_egg",
+              "eastersdelight:dyed_egg"
             ]
           }
         ]
@@ -17,7 +16,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "farmersdelight:cooking/noodle_soup"
+        "recipe": "eastersdelight:cooking/noodle_soup"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -30,7 +29,7 @@
   ],
   "rewards": {
     "recipes": [
-      "farmersdelight:cooking/noodle_soup"
+      "eastersdelight:cooking/noodle_soup"
     ]
   }
 }

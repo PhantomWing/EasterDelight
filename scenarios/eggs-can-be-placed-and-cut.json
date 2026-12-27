@@ -1,0 +1,313 @@
+{
+  "name": "Eggs can be placed, taken back and cut with a knife",
+  "gamemode": "survival",
+  "steps": [
+    {
+      "command": "item replace entity @p hotbar.0 with eastersdelight:boiled_egg 2"
+    },
+    {
+      "command": "item replace entity @p hotbar.1 with minecraft:red_dye"
+    },
+    {
+      "command": "item replace entity @p hotbar.2 with farmersdelight:iron_knife"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "move": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "look": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 5
+    },
+    {
+      "use": [
+        0,
+        -1,
+        0
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "is": "eastersdelight:boiled_egg"
+    },
+    {
+      "look": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 5
+    },
+    {
+      "screenshot": "placed"
+    },
+    {
+      "break": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "move": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 30
+    },
+    {
+      "expect": "inventory",
+      "has": "eastersdelight:boiled_egg",
+      "count": 2
+    },
+    {
+      "move": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "look": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 5
+    },
+    {
+      "use": [
+        0,
+        -1,
+        0
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "is": "eastersdelight:boiled_egg"
+    },
+    {
+      "hold": "farmersdelight:iron_knife"
+    },
+    {
+      "wait": 3
+    },
+    {
+      "use": [
+        0,
+        0,
+        0
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "is": "minecraft:air"
+    },
+    {
+      "move": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 30
+    },
+    {
+      "expect": "inventory",
+      "has": "eastersdelight:egg_slice",
+      "count": 2
+    },
+    {
+      "expect": "inventory",
+      "has": "minecraft:bone_meal",
+      "count": 1
+    },
+    {
+      "move": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "look": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 5
+    },
+    {
+      "command": "clear @p"
+    },
+    {
+      "command": "item replace entity @p hotbar.0 with eastersdelight:boiled_egg 1"
+    },
+    {
+      "command": "item replace entity @p hotbar.1 with minecraft:red_dye 1"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "inventory": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "click": 36
+    },
+    {
+      "click": 1
+    },
+    {
+      "click": 37
+    },
+    {
+      "click": 2
+    },
+    {
+      "wait": 3
+    },
+    {
+      "expect": "slot",
+      "slot": 0,
+      "is": "eastersdelight:dyed_egg"
+    },
+    {
+      "click": 0
+    },
+    {
+      "click": 36
+    },
+    {
+      "wait": 3
+    },
+    {
+      "close": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "use": [
+        0,
+        -1,
+        0
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "is": "eastersdelight:dyed_egg",
+      "with": {
+        "base_color": "red",
+        "patterned": "false"
+      }
+    },
+    {
+      "hold": "farmersdelight:iron_knife"
+    },
+    {
+      "wait": 3
+    },
+    {
+      "use": [
+        0,
+        0,
+        0
+      ],
+      "face": "up"
+    },
+    {
+      "wait": 5
+    },
+    {
+      "expect": "block",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "is": "minecraft:air"
+    },
+    {
+      "move": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "wait": 30
+    },
+    {
+      "expect": "inventory",
+      "has": "eastersdelight:egg_slice",
+      "count": 2
+    },
+    {
+      "expect": "inventory",
+      "has": "minecraft:bone_meal",
+      "count": 1
+    }
+  ]
+}
