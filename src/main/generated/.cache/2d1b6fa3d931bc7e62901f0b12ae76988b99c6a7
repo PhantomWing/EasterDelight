@@ -1,2 +1,5 @@
 // 1.21.7	-999999999-01-01T00:00:00	Easter's Delight/Block Loot Tables
+39ac78edd94008c42e62d01d19e35f9270c872f1 data/eastersdelight/loot_table/blocks/boiled_blue_egg.json
+ba72f736f5b6b9a47120a42f5bbadeb1e4e28548 data/eastersdelight/loot_table/blocks/boiled_brown_egg.json
+5042e22ebbe18dec00f71d5ec4d119dc8897a1c1 data/eastersdelight/loot_table/blocks/boiled_egg.json
 3297e9d934b1a8da02b71396e65c9dd9adffdf19 data/eastersdelight/loot_table/blocks/egg_painter.json
